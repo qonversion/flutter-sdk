@@ -19,7 +19,7 @@ if [[ "$built_in" != default ]]; then
   args+=("-Pandroid.builtInKotlin=$built_in")
 fi
 "${GRADLE:-gradle}" -p "$repo_dir/scripts/android-gradle-test" --no-daemon --console=plain \
-  "${args[@]}" :plugin:clean :plugin:verifyKotlinMode :plugin:assembleDebug
+  "${args[@]}" :plugin:clean :plugin:verifyKotlinMode :plugin:assembleDebug :plugin:testDebugUnitTest
 
 # A configuration-only success could hide missing Kotlin compilation. Require
 # the actual public plugin class in the built Android library.
