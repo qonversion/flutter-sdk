@@ -20,6 +20,7 @@ subprojects {
     afterEvaluate {
         dependencies {
             compileOnly files(flutterJar)
+            testImplementation files(flutterJar)
         }
 
         tasks.register('verifyKotlinMode') {

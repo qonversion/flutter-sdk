@@ -271,11 +271,11 @@ class QonversionPlugin : MethodCallHandler, FlutterPlugin, ActivityAware {
         qonversionSandwich.isFallbackFileAccessible(result.toJsonResultListener())
     }
     private fun remoteConfig(contextKey: String?, result: Result) {
-        qonversionSandwich.remoteConfig(contextKey, result.toJsonResultListener())
+        qonversionSandwich.remoteConfig(contextKey, result.toRemoteConfigResultListener())
     }
 
     private fun remoteConfigList(result: Result) {
-        qonversionSandwich.remoteConfigList(result.toJsonResultListener())
+        qonversionSandwich.remoteConfigList(result.toRemoteConfigResultListener())
     }
 
     private fun remoteConfigList(args: Map<String, Any>, result: Result) {
@@ -283,7 +283,7 @@ class QonversionPlugin : MethodCallHandler, FlutterPlugin, ActivityAware {
         val contextKeys = args["contextKeys"] as? List<String> ?: return result.noNecessaryDataError()
         val includeEmptyContextKey = args["includeEmptyContextKey"] as? Boolean ?: return result.noNecessaryDataError()
 
-        qonversionSandwich.remoteConfigList(contextKeys, includeEmptyContextKey, result.toJsonResultListener())
+        qonversionSandwich.remoteConfigList(contextKeys, includeEmptyContextKey, result.toRemoteConfigResultListener())
     }
 
     private fun products(result: Result) {
